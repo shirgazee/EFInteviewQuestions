@@ -219,6 +219,8 @@ docker compose up --build
 
 API доступен на `http://localhost:8080`. SQL-запросы видны в логах контейнера.
 
+Swagger UI — `http://localhost:8080/swagger` (корень `/` редиректит туда же). OpenAPI-схема — `http://localhost:8080/openapi/v1.json`.
+
 ## Эндпоинты
 
 ### N+1 Problem

@@ -32,8 +32,13 @@ using (var scope = app.Services.CreateScope())
     SeedData.Initialize(db);
 }
 
-if (app.Environment.IsDevelopment())
-    app.MapOpenApi();
+
+app.MapOpenApi();
+app.UseSwaggerUI(options =>
+{
+    options.SwaggerEndpoint("/openapi/v1.json", "EF Interview Questions v1");
+});
+app.MapGet("/", () => Results.Redirect("/swagger"));
 
 app.MapNPlusOneEndpoints();
 app.MapLoadingEndpoints();
